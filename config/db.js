@@ -5,6 +5,9 @@ const connectDb = () => {
     mongoose
       .connect(
         process.env.DB_URL.replace("<db_password>", process.env.DB_PASSWORD),
+        {
+          autoIndex: true, // e
+        },
       )
       .then(() => {
         console.log("DB connected...");

@@ -20,7 +20,7 @@ let createStaff = async (req, res, next) => {
 let getStaff = async (req, res, next) => {
   try {
     // let { phone, email, name, age } = req.body;
-    let book = await staffModel.find();
+    let book = await staffModel.find().populate("author_id");
     res.status(200).json({
       status: "Success",
       message: "Hammasi joyida",

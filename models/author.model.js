@@ -12,6 +12,7 @@ const authorSchema = new mongoose.Schema(
     },
     age: {
       type: Number,
+      index: true,
     },
     books: [
       {

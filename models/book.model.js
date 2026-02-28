@@ -25,4 +25,11 @@ const bookSchema = new mongoose.Schema(
   },
 );
 
+bookSchema.virtual("author_id", {
+  ref: "author",
+  localField: "_id",
+  foreignField: "books",
+  justOne: true,
+});
+
 export default mongoose.model("book", bookSchema);
